@@ -31,7 +31,11 @@ services:
     restart: "no"
 
   hermes:
-    image: nousresearch/hermes-agent:${HERMES_TAG:-stable}
+    build:
+      context: ./hermes
+      args:
+        HERMES_TAG: ${HERMES_TAG:-stable}
+    image: gift-agent-hermes:${HERMES_TAG:-stable}
     command: ["gateway", "run"]
     depends_on:
       hermes-init:
